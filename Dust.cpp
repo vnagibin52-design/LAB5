@@ -1,30 +1,30 @@
 #include "Dust.hpp"
 
-Dust::Dust(const Point& center, const Velocity& velocity, double radius, const Color& color)
-    : Dust_center(center), Dust_velocity(velocity), Dust_radius(radius), Dust_color(color), Dust_lifetime(500)
+Dust::Dust(const Point& center, const Velocity& velocity, double radius, const Color& color,  int lifetime)
+    : Ball(center, velocity, radius, color, false), Dust_lifetime(lifetime)
 {
 }
 
 void Dust::setVelocity(const Velocity& velocity) {
-    Dust_velocity = velocity;
+    Ball_velocity = velocity;
 }
 
 Velocity Dust::getVelocity() const {
-    return {Dust_velocity};
+    return {Ball_velocity};
 }
 
 void Dust::draw(Painter& painter) const {
-    painter.draw(Dust_center, Dust_radius, Dust_color);
+    painter.draw(Ball_center, Ball_radius, Ball_color);
 }
 
 void Dust::setCenter(const Point& center) {
-    Dust_center = center;
+    Ball_center = center;
 }
 
 Point Dust::getCenter() const {
-    return {Dust_center};
+    return {Ball_center};
 }
 
 double Dust::getRadius() const {
-    return {Dust_radius};
+    return {Ball_radius};
 }

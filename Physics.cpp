@@ -1,33 +1,23 @@
 #include "Physics.h"
-#include "World.h"
 
 double dot(const Point& lhs, const Point& rhs) {
     return lhs.x * rhs.x + lhs.y * rhs.y;
 }
 
-Physics::Physics(World& world, double timePerTick)
-    : world{world}, timePerTick{timePerTick} {}
+Physics::Physics(double timePerTick) : timePerTick{timePerTick} {}
 
 void Physics::setWorldBox(const Point& topLeft, const Point& bottomRight) {
     this->topLeft = topLeft;
     this->bottomRight = bottomRight;
 }
 
-void Physics::update(std::vector<Ball>& balls, std::vector<Dust>& dusts, const size_t ticks) const {
+void Physics::update(std::vector<Ball>& balls, std::vector<Ball>& ghostballs, const size_t ticks) const {
 
     for (size_t i = 0; i < ticks; ++i) {
         move(balls);
-        move(dusts);
+        move(ghostballs);
         collideWithBox(balls);
         collideBalls(balls);
-        for (auto it = dusts.begin(); it != dusts.end();) {
-            it->Dust_lifetime--;
-            if (it->Dust_lifetime <= 0) {
-                it = dusts.erase(it);
-            } else {
-                ++it;
-            }
-        }
     }
 }
 
@@ -40,11 +30,8 @@ void Physics::collideBalls(std::vector<Ball>& balls) const {
             const double collisionDistance2 =
                 collisionDistance * collisionDistance;
 
-            if (distanceBetweenCenters2 < collisionDistance2 && a->getIsCollidable() && b->getIsCollidable()) {
+            if (distanceBetweenCenters2 < collisionDistance2) {
                 processCollision(*a, *b, distanceBetweenCenters2);
-                world.createDust(Point((a->getCenter().x + b->getCenter().x) / 2, (a->getCenter().y + b->getCenter().y) / 2),
-                    Velocity((a->getVelocity().vector().x + b->getVelocity().vector().x) / 2, (a->getVelocity().vector().y + b->getVelocity().vector().y) / 2),           
-                    a->getRadius() / 3, Color(0, 0, 0));
             }
         }
     }
@@ -79,14 +66,6 @@ void Physics::move(std::vector<Ball>& balls) const {
     }
 }
 
-void Physics::move(std::vector<Dust>& dusts) const {
-    for (Dust& dust : dusts) {
-        Point newPos =
-            dust.getCenter() + dust.getVelocity().vector() * timePerTick;
-        dust.setCenter(newPos);
-    }
-}
-
 void Physics::processCollision(Ball& a, Ball& b,
                                double distanceBetweenCenters2) const {
     // нормированный вектор столкновения
@@ -105,4 +84,3 @@ void Physics::processCollision(Ball& a, Ball& b,
     a.setVelocity(Velocity(aV - normal * p * a.getMass()));
     b.setVelocity(Velocity(bV + normal * p * b.getMass()));
 }
-

@@ -14,13 +14,26 @@ std::istream& operator>>(std::istream& stream, Ball& ball) {
     double radius = 0.0;
     bool collidable = false;
 
-    if (stream >> x >> y >> vx >> vy >> r >> g >> b >> radius >> std::boolalpha >> collidable) {
-        ball.setCenter(Point{x, y});
-        ball.setVelocity(Velocity(vx, vy));
-        ball.Ball_radius = radius;
-        ball.Ball_color = Color(r, g, b);
-        ball.Ball_isCollidable = collidable;
+    if (!(stream >> x >> y >> vx >> vy >> r >> g >> b >> radius
+      >> std::boolalpha >> collidable)) {
+    return stream;
     }
+
+    if (!std::isfinite(x) || !std::isfinite(y) ||
+    !std::isfinite(vx) || !std::isfinite(vy) ||
+    !std::isfinite(r) || !std::isfinite(g) || !std::isfinite(b) ||
+    !std::isfinite(radius) || radius <= 0.0 ||
+    r < 0.0 || r > 1.0 || g < 0.0 || g > 1.0 || b < 0.0 || b > 1.0) {
+    stream.setstate(std::ios::failbit);
+    return stream;
+    }
+
+    ball.setCenter(Point{x, y});
+    ball.setVelocity(Velocity(Point(vx, vy)));
+    ball.Ball_radius = radius;
+    ball.Ball_color = Color(r, g, b);
+    ball.Ball_isCollidable = collidable;
+
     return stream;
 }
 

@@ -4,19 +4,19 @@
 #include "Velocity.h"
 
 class Ball {
-private:
+protected:
     Point Ball_center;
     Velocity Ball_velocity;
     double Ball_radius;
     Color Ball_color;
-    bool Ball_isCollidable;
+    bool Ball_isCollidable = false;
 
     friend std::istream& operator>>(std::istream& stream, Ball& ball);
 
 public:
     Ball() = default;
     Ball(const Point& center, const Velocity& velocity, double radius, const Color& color, bool isCollidable);
-
+    
     void setVelocity(const Velocity& velocity);
     Velocity getVelocity() const;
     void draw(Painter& painter) const;

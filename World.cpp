@@ -1,17 +1,11 @@
 #include "World.h"
 #include "Painter.h"
 #include <fstream>
-#include <iostream>
-#include <random>
 
 // Длительность одного тика симуляции.
 // Подробнее см. update()
 // Изменять не следует
 static constexpr double timePerTick = 0.001;
-
-std::mt19937 rng(std::random_device{}());
-
-std::uniform_real_distribution<double> dist(-1000, 1000);
 
 /**
  * Конструирует объект мира для симуляции
@@ -84,7 +78,11 @@ World::World(const std::string& worldFilePath) {
         // Ball ball(center, velocity, radius, color, isCollidable);
         Ball ball;
         stream >> ball;
-        balls.push_back(ball);
+        if(ball.getIsCollidable()) {
+            balls.push_back(ball);
+        } else {
+            ghostballs.push_back(ball);
+        }
     }
 }
 
@@ -98,8 +96,8 @@ void World::show(Painter& painter) const {
     for (const Ball& ball : balls) {
         ball.draw(painter);
     }
-    for (const Dust& dust : dusts) {
-        dust.draw(painter);
+    for (const Ball& ball : ghostballs) {
+        ball.draw(painter);
     }
 }
 
@@ -125,14 +123,5 @@ void World::update(double time) {
     const auto ticks = static_cast<size_t>(std::floor(time / timePerTick));
     restTime = time - double(ticks) * timePerTick;
 
-    physics.update(balls, dusts, ticks);
-}
-
-void World::createDust(const Point& center, const Velocity& velocity, double radius, const Color& color) {
-    Dust dust1(center, velocity, radius, color);
-    Dust dust2(center, velocity.vector() + Point(dist(rng), dist(rng)), radius, color);
-    Dust dust3(center, velocity.vector() + Point(dist(rng), dist(rng)), radius, color);
-    dusts.push_back(dust1);
-    dusts.push_back(dust2);
-    dusts.push_back(dust3);
+    physics.update(balls, ghostballs, ticks);
 }
