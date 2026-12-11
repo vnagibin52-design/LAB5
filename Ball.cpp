@@ -1,3 +1,4 @@
+#define _USE_MATH_DEFINES
 #include "Ball.hpp"
 #include <cmath>
 #include <iostream>
@@ -96,7 +97,7 @@ double Ball::getRadius() const {
  * эквивалентна объему: PI * radius^3 * 4. / 3.
  */
 double Ball::getMass() const {
-    return {3.14159 * Ball_radius * Ball_radius * Ball_radius * 4 / 3};
+    return {M_PI * Ball_radius * Ball_radius * Ball_radius * 4 / 3};
 }
 
 bool Ball::getIsCollidable() const {

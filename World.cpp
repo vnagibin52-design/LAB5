@@ -27,56 +27,7 @@ World::World(const std::string& worldFilePath) {
     stream >> topLeft.x >> topLeft.y >> bottomRight.x >> bottomRight.y;
     physics.setWorldBox(topLeft, bottomRight);
 
-    /**
-     * TODO: хорошее место для улучшения.
-     * (x, y) и (vx, vy) - составные части объекта, также
-     * как и (red, green, blue). Опять же, можно упростить
-     * этот код, научившись читать сразу Point, Color...
-     */
-    // Point center;
-
-    // Velocity velocity;
-    // double vx;
-    // double vy;
-
-    // Color color;
-    // double red;
-    // double green;
-    // double blue;
-
-    // double radius;
-
-    // bool isCollidable;
-
-    // Здесь не хватает обработки ошибок, но на текущем
-    // уровне прохождения курса нас это устраивает
     while (stream.peek(), stream.good()) {
-        // // Читаем координаты центра шара (x, y) и вектор
-        // // его скорости (vx, vy)
-        // stream >> center.x >> center.y >> vx >> vy;
-        // velocity = Velocity(vx, vy);
-        // // Читаем три составляющие цвета шара
-        // stream >> red >> green >> blue;
-        // color = Color(red, green, blue);
-        // // Читаем радиус шара
-        // stream >> radius;
-        // // Читаем свойство шара isCollidable, которое
-        // // указывает, требуется ли обрабатывать пересечение
-        // // шаров как столкновение. Если true - требуется.
-        // // В базовой части задания этот параметр
-        // stream >> std::boolalpha >> isCollidable;
-
-        // // TODO: место для доработки.
-        // // Здесь не хватает самого главного - создания
-        // // объекта класса Ball со свойствами, прочитанными
-        // // выше, и его помещения в контейнер balls
-
-        // // После того как мы каким-то образом
-        // // сконструируем объект Ball ball;
-        // // добавьте его в конец контейнера вызовом
-        // // balls.push_back(ball);
-
-        // Ball ball(center, velocity, radius, color, isCollidable);
         Ball ball;
         stream >> ball;
         if(ball.getIsCollidable()) {
