@@ -11,11 +11,12 @@ void Physics::setWorldBox(const Point& topLeft, const Point& bottomRight) {
     this->bottomRight = bottomRight;
 }
 
-void Physics::update(std::vector<Ball>& balls, std::vector<Ball>& ghostballs, const size_t ticks) const {
+void Physics::update(std::vector<Ball>& balls, std::vector<Ball>& ghostballs, std::vector<Dust>& dusts, const size_t ticks) const {
 
     for (size_t i = 0; i < ticks; ++i) {
         move(balls);
         move(ghostballs);
+        move(dusts);
         collideWithBox(balls);
         collideBalls(balls);
     }
@@ -65,6 +66,13 @@ void Physics::move(std::vector<Ball>& balls) const {
         ball.setCenter(newPos);
     }
 }
+void Physics::move(std::vector<Dust>& dusts) const {
+    for (Ball& ball : dusts) {
+        Point newPos =
+            ball.getCenter() + ball.getVelocity().vector() * timePerTick;
+        ball.setCenter(newPos);
+    }
+}
 
 void Physics::processCollision(Ball& a, Ball& b,
                                double distanceBetweenCenters2) const {
@@ -83,4 +91,9 @@ void Physics::processCollision(Ball& a, Ball& b,
     // задаем новые скорости мячей после столкновения
     a.setVelocity(Velocity(aV - normal * p * a.getMass()));
     b.setVelocity(Velocity(bV + normal * p * b.getMass()));
+
+    if (onCollision) {
+        onCollision({a.getCenter() + normal * a.getRadius(), 
+            Velocity(aV - normal * p * a.getMass() - bV + normal * p * b.getMass())});
+    }
 }

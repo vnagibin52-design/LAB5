@@ -1,6 +1,7 @@
 #include "World.h"
 #include "Painter.h"
 #include <fstream>
+#include <vector>
 
 // Длительность одного тика симуляции.
 // Подробнее см. update()
@@ -99,6 +100,9 @@ void World::show(Painter& painter) const {
     for (const Ball& ball : ghostballs) {
         ball.draw(painter);
     }
+    for (const Dust& dust : dusts) {
+        dust.draw(painter);
+    }
 }
 
 /// @brief Обновляет состояние мира
@@ -123,5 +127,24 @@ void World::update(double time) {
     const auto ticks = static_cast<size_t>(std::floor(time / timePerTick));
     restTime = time - double(ticks) * timePerTick;
 
-    physics.update(balls, ghostballs, ticks);
+    physics.update(balls, ghostballs, dusts, ticks);
+
+    for (Dust& dust : dusts) {
+        dust.Dust_lifetime =  dust.Dust_lifetime - 1;
+    }
+
+    std::erase_if(dusts, [](const Dust& dust) {
+            return dust.Dust_lifetime <= 0;
+        });
+
+    physics.setCollisionCallback(
+        [this](const CollisionEvent& ev) {
+            spawnDust(ev.contactPoint, ev.dust_velocity);
+        });
+}
+
+void World::spawnDust(Point Dust_center, Velocity Dust_velocity) {
+    Dust dust(Dust_center, Dust_velocity);
+    dust.Dust_lifetime = 500;
+    dusts.push_back(dust);
 }

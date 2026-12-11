@@ -6,9 +6,9 @@
 
 class Dust : public Ball {
 public:
-    int Dust_lifetime;
+    int Dust_lifetime = 5;
     Dust() = default;
-    Dust(const Point& center, const Velocity& velocity, double radius, const Color& color, int lifetime);
+    Dust(const Point& center, const Velocity& velocity);
 
     void setVelocity(const Velocity& velocity);
     Velocity getVelocity() const;

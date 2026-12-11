@@ -1,7 +1,7 @@
 #include "Dust.hpp"
 
-Dust::Dust(const Point& center, const Velocity& velocity, double radius, const Color& color,  int lifetime)
-    : Ball(center, velocity, radius, color, false), Dust_lifetime(lifetime)
+Dust::Dust(const Point& center, const Velocity& velocity)
+    : Ball(center, velocity, 10.0, Color(0, 0, 0), false)
 {
 }
 
@@ -9,7 +9,7 @@ void Dust::setVelocity(const Velocity& velocity) {
     Ball_velocity = velocity;
 }
 
-Velocity Dust::getVelocity() const {
+Velocity Dust::getVelocity() const  {
     return {Ball_velocity};
 }
 
